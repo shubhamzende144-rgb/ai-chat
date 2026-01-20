@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Gemini - AI Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #131314;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .sidebar-bg {
+            background-color: #1e1f20;
+        }
+
+        .message-user {
+            background-color: #2c2c2c;
+        }
+
+        .message-ai {
+            background-color: transparent;
+        }
+
+        .chat-item-active {
+            background-color: #004a77;
+        }
+
+        .chat-item-hover:hover {
+            background-color: #2a2a2a;
+        }
+
+        .input-area-bg {
+            background-color: #1e1f20;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rounded-full-input {
+            border-radius: 24px;
+        }
+
+        textarea {
+            resize: none;
+            overflow-y: auto;
+            max-height: 120px;
+        }
+
+        .settings-menu {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            min-width: 180px;
+            z-index: 1000;
+        }
+
+        .settings-menu-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #3a3a3a;
+            transition: background-color 0.2s;
+        }
+
+        .settings-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-menu-item:hover {
+            background-color: #3a3a3a;
+        }
+
+        .chat-bubble {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card {
+            background-color: #2c2c2c;
+            border: 1px solid #3a3a3a;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background-color: #3a3a3a;
+            border-color: #4a4a4a;
+        }
+
+        .rename-input {
+            background-color: #2a2a2a;
+            border: 1px solid #4a4a4a;
+            border-radius: 4px;
+            padding: 4px 8px;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .rename-input:focus {
+            border-color: #667eea;
+        }
+
+        .sidebar-scroll {
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #3a3a3a;
+            border-radius: 3px;
+        }
+
+        .chat-messages {
+            overflow-y: auto;
+            max-height: calc(100vh - 280px);
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #3a3a3a;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="flex h-screen bg-[#131314]">
+        <!-- Sidebar -->
+        <div class="w-64 sidebar-bg border-r border-gray-700 flex flex-col">
+            <!-- New Chat Button -->
+            <div class="p-4 border-b border-gray-700">
+                <button id="newChatBtn" class="w-full flex items-center justify-center gap-2 bg-[#2c2c2c] hover:bg-[#3a3a3a] text-white py-2 px-4 rounded-lg transition">
+                    <i class="fas fa-pen"></i>
+                    New chat
+                </button>
+            </div>
+
+            <!-- Recent Chats -->
+            <div class="flex-1 sidebar-scroll p-3">
+                <div id="chatsList" class="space-y-2">
+                    <!-- Chats will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Footer Icons -->
+            <div class="border-t border-gray-700 p-4 flex items-center justify-around relative">
+                <button id="helpBtn" title="Help" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-circle-question text-lg"></i>
+                </button>
+                <button id="activityBtn" title="Activity" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-clock text-lg"></i>
+                </button>
+                <button id="settingsBtn" title="Settings" class="text-gray-400 hover:text-white transition relative">
+                    <i class="fas fa-gear text-lg"></i>
+                </button>
+
+                <!-- Settings Menu -->
+                <div id="settingsMenu" class="fixed hidden bg-[#2a2a2a] rounded-lg shadow-2xl z-50" style="width: 200px; bottom: 70px; left: 20px;">
+                    <div class="settings-menu-item flex items-center justify-between p-3 border-b border-gray-700 hover:bg-[#3a3a3a]">
+                        <span class="text-sm">Dark Mode</span>
+                        <input type="checkbox" id="themeToggle" checked class="w-4 h-4 cursor-pointer">
+                    </div>
+                    <div class="settings-menu-item flex items-center justify-between p-3 border-b border-gray-700 hover:bg-[#3a3a3a]">
+                        <span class="text-sm">Notifications</span>
+                        <input type="checkbox" id="notificationsToggle" class="w-4 h-4 cursor-pointer">
+                    </div>
+                    <div class="settings-menu-item p-3 text-red-400 hover:text-red-300 hover:bg-[#3a3a3a] cursor-pointer text-sm" id="signOutBtn">
+                        Sign out
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Chat Messages -->
+            <div class="flex-1 overflow-y-auto chat-messages p-8">
+                <div id="chatContainer" class="max-w-4xl mx-auto">
+                    <!-- Empty State -->
+                    <div id="emptyState" class="flex flex-col items-center justify-center h-full py-20">
+                        <h1 class="text-6xl font-bold gradient-text mb-8">Hello, User</h1>
+                        <div class="grid grid-cols-2 gap-4 w-full max-w-2xl">
+                            <div class="feature-card" data-feature="recipe">
+                                <i class="fas fa-utensils text-2xl text-orange-400 mb-4 block"></i>
+                                <p class="font-semibold">Create a recipe</p>
+                                <p class="text-sm text-gray-400 mt-2">for the ingredients you have</p>
+                            </div>
+                            <div class="feature-card" data-feature="brainstorm">
+                                <i class="fas fa-lightbulb text-2xl text-yellow-400 mb-4 block"></i>
+                                <p class="font-semibold">Brainstorm ideas</p>
+                                <p class="text-sm text-gray-400 mt-2">for a new project</p>
+                            </div>
+                            <div class="feature-card" data-feature="code">
+                                <i class="fas fa-code text-2xl text-blue-400 mb-4 block"></i>
+                                <p class="font-semibold">Write code</p>
+                                <p class="text-sm text-gray-400 mt-2">to solve a problem</p>
+                            </div>
+                            <div class="feature-card" data-feature="learn">
+                                <i class="fas fa-graduation-cap text-2xl text-purple-400 mb-4 block"></i>
+                                <p class="font-semibold">Learn something</p>
+                                <p class="text-sm text-gray-400 mt-2">new and interesting</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat History -->
+                    <div id="messagesContainer" class="hidden space-y-4">
+                        <!-- Messages will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="input-area-bg border-t border-gray-700 p-6">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-end gap-3 bg-[#2c2c2c] rounded-full-input p-3 rounded-3xl border border-gray-600 focus-within:border-blue-500 transition">
+                        <!-- Image Upload -->
+                        <button id="uploadBtn" class="text-gray-400 hover:text-white transition flex-shrink-0 p-1">
+                            <i class="fas fa-image text-lg"></i>
+                        </button>
+
+                        <!-- Textarea -->
+                        <textarea id="messageInput" placeholder="Message Gemini..." class="flex-1 bg-transparent text-white outline-none placeholder-gray-500 text-base" rows="1"></textarea>
+
+                        <!-- Mic -->
+                        <button id="micBtn" class="text-gray-400 hover:text-white transition flex-shrink-0 p-1">
+                            <i class="fas fa-microphone text-lg"></i>
+                        </button>
+
+                        <!-- Send Button -->
+                        <button id="sendBtn" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full w-8 h-8 flex items-center justify-center transition flex-shrink-0">
+                            <i class="fas fa-arrow-up text-sm"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3 text-center">Gemini may display inaccurate info, including about people, so double-check its responses</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        const state = {
+            chats: [],
+            currentChatId: null,
+            darkMode: true,
+            notificationsEnabled: false
+        };
+
+        // Initialize
+        function init() {
+            loadFromLocalStorage();
+            renderChatsList();
+            setupEventListeners();
+            setupAutoResize();
+            setupFeatureCards();
+        }
+
+        // LocalStorage Management
+        function saveToLocalStorage() {
+            localStorage.setItem('geminiChats', JSON.stringify(state.chats));
+            localStorage.setItem('geminiCurrentChat', state.currentChatId);
+            localStorage.setItem('geminiDarkMode', state.darkMode);
+            localStorage.setItem('geminiNotifications', state.notificationsEnabled);
+        }
+
+        function loadFromLocalStorage() {
+            const chats = localStorage.getItem('geminiChats');
+            const currentChat = localStorage.getItem('geminiCurrentChat');
+            const darkMode = localStorage.getItem('geminiDarkMode');
+            const notifications = localStorage.getItem('geminiNotifications');
+
+            if (chats) state.chats = JSON.parse(chats);
+            if (currentChat) state.currentChatId = currentChat;
+            if (darkMode) state.darkMode = JSON.parse(darkMode);
+            if (notifications) state.notificationsEnabled = JSON.parse(notifications);
+
+            // Update UI
+            document.getElementById('themeToggle').checked = state.darkMode;
+            document.getElementById('notificationsToggle').checked = state.notificationsEnabled;
+        }
+
+        // Chat Management
+        function createNewChat() {
+            const chatId = 'chat_' + Date.now();
+            state.chats.unshift({
+                id: chatId,
+                name: 'New chat',
+                messages: [],
+                createdAt: new Date().toISOString()
+            });
+            state.currentChatId = chatId;
+            saveToLocalStorage();
+            renderChatsList();
+            showChatView();
+        }
+
+        function loadChat(chatId) {
+            state.currentChatId = chatId;
+            saveToLocalStorage();
+            renderChatsList();
+            showChatView();
+        }
+
+        function deleteChat(chatId) {
+            state.chats = state.chats.filter(c => c.id !== chatId);
+            if (state.currentChatId === chatId) {
+                state.currentChatId = null;
+            }
+            saveToLocalStorage();
+            renderChatsList();
+            if (state.currentChatId === null) {
+                showEmptyState();
+            }
+        }
+
+        function renameChat(chatId, newName) {
+            const chat = state.chats.find(c => c.id === chatId);
+            if (chat && newName.trim()) {
+                chat.name = newName.trim();
+                saveToLocalStorage();
+                renderChatsList();
+            }
+        }
+
+        // UI Rendering
+        function renderChatsList() {
+            const chatsList = document.getElementById('chatsList');
+            chatsList.innerHTML = '';
+
+            state.chats.forEach(chat => {
+                const chatItem = document.createElement('div');
+                const isActive = state.currentChatId === chat.id;
+
+                chatItem.className = `p-3 rounded-lg chat-item-hover cursor-pointer flex items-center justify-between group ${isActive ? 'chat-item-active' : ''}`;
+                chatItem.innerHTML = `
+                    <div class="flex-1 min-w-0 chat-name cursor-pointer" data-chat-id="${chat.id}">
+                        <p class="text-sm truncate">${chat.name}</p>
+                    </div>
+                    <div class="hidden group-hover:flex gap-2 flex-shrink-0">
+                        <button class="rename-btn text-gray-400 hover:text-white p-1" data-chat-id="${chat.id}" title="Rename">
+                            <i class="fas fa-pen text-xs"></i>
+                        </button>
+                        <button class="delete-btn text-gray-400 hover:text-red-400 p-1" data-chat-id="${chat.id}" title="Delete">
+                            <i class="fas fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `;
+
+                // Click to load chat
+                chatItem.querySelector('.chat-name').addEventListener('click', () => {
+                    loadChat(chat.id);
+                });
+
+                // Rename button
+                const renameBtn = chatItem.querySelector('.rename-btn');
+                renameBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const nameDiv = chatItem.querySelector('.chat-name p');
+                    const currentName = nameDiv.textContent;
+                    const input = document.createElement('input');
+                    input.className = 'rename-input w-full';
+                    input.value = currentName;
+                    nameDiv.replaceWith(input);
+                    input.focus();
+                    input.select();
+
+                    const saveRename = () => {
+                        renameChat(chat.id, input.value);
+                    };
+
+                    input.addEventListener('blur', saveRename);
+                    input.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') saveRename();
+                    });
+                });
+
+                // Delete button
+                const deleteBtn = chatItem.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteChat(chat.id);
+                });
+
+                chatsList.appendChild(chatItem);
+            });
+        }
+
+        function showEmptyState() {
+            document.getElementById('emptyState').classList.remove('hidden');
+            document.getElementById('messagesContainer').classList.add('hidden');
+        }
+
+        function showChatView() {
+            const currentChat = state.chats.find(c => c.id === state.currentChatId);
+            if (!currentChat) {
+                showEmptyState();
+                return;
+            }
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('messagesContainer').classList.remove('hidden');
+            renderMessages();
+        }
+
+        function renderMessages() {
+            const currentChat = state.chats.find(c => c.id === state.currentChatId);
+            if (!currentChat) return;
+
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = '';
+
+            currentChat.messages.forEach(msg => {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `chat-bubble flex gap-4 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`;
+
+                if (msg.sender === 'user') {
+                    msgDiv.innerHTML = `
+                        <div class="max-w-xs message-user rounded-lg p-4">
+                            <p class="text-sm">${msg.text}</p>
+                        </div>
+                    `;
+                } else {
+                    msgDiv.innerHTML = `
+                        <div class="flex gap-3 max-w-2xl">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex-shrink-0 flex items-center justify-center">
+                                <i class="fas fa-wand-magic-sparkles text-white text-sm"></i>
+                            </div>
+                            <div class="message-ai">
+                                <p class="text-sm leading-relaxed">${msg.text}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                messagesContainer.appendChild(msgDiv);
+            });
+
+            // Scroll to bottom
+            const chatMessages = document.querySelector('.chat-messages');
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 100);
+        }
+
+        // Message Sending
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            // Create new chat if needed
+            if (!state.currentChatId) {
+                createNewChat();
+            }
+
+            const currentChat = state.chats.find(c => c.id === state.currentChatId);
+            if (!currentChat) return;
+
+            // Add user message
+            currentChat.messages.push({
+                sender: 'user',
+                text: text
+            });
+
+            // Update chat name from first message
+            if (currentChat.messages.length === 1) {
+                currentChat.name = text.substring(0, 30) + (text.length > 30 ? '...' : '');
+            }
+
+            input.value = '';
+            input.style.height = 'auto';
+            saveToLocalStorage();
+            renderChatsList();
+            showChatView();
+
+            // Simulate AI response
+            setTimeout(() => {
+                const aiResponses = [
+                    "That's an interesting question! Let me help you with that.",
+                    "I can definitely help you with that. Here's what I think...",
+                    "Great question! Here's my perspective on this...",
+                    "I understand what you're looking for. Based on that, I'd suggest..."
+                ];
+
+                const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                currentChat.messages.push({
+                    sender: 'ai',
+                    text: randomResponse
+                });
+
+                saveToLocalStorage();
+                renderMessages();
+            }, 1000);
+        }
+
+        // Auto-resize textarea
+        function setupAutoResize() {
+            const textarea = document.getElementById('messageInput');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+        }
+        // Feature Card Handler
+        function setupFeatureCards() {
+            const featureMessages = {
+                recipe: "I want to create a delicious recipe. Here are the ingredients I have available: chicken, garlic, onions, tomatoes, and olive oil. Can you suggest a great recipe I can make with these ingredients?",
+                brainstorm: "I'm starting a new project and need some creative ideas. Can you brainstorm with me and suggest 5 innovative project ideas that could be interesting and marketable?",
+                code: "I need help writing code. Here's the problem I'm trying to solve: I want to create a function that takes a list of numbers and returns only the even numbers sorted in ascending order. Can you help?",
+                learn: "I want to learn something new and interesting today. Can you suggest 5 fascinating topics I could learn about and provide a brief overview of each? Topics from different fields would be great!"
+            };
+
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const feature = card.getAttribute('data-feature');
+                    const message = featureMessages[feature];
+                    
+                    // Insert message into input
+                    document.getElementById('messageInput').value = message;
+                    
+                    // Create new chat if needed
+                    if (!state.currentChatId) {
+                        createNewChat();
+                    }
+                    
+                    // Focus and send
+                    setTimeout(() => {
+                        document.getElementById('messageInput').focus();
+                        setTimeout(sendMessage, 100);
+                    }, 50);
+                });
+            });
+        }
+        // Event Listeners
+        function setupEventListeners() {
+            // New Chat
+            document.getElementById('newChatBtn').addEventListener('click', createNewChat);
+
+            // Send Message
+            document.getElementById('sendBtn').addEventListener('click', sendMessage);
+            document.getElementById('messageInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // Settings
+            const settingsBtn = document.getElementById('settingsBtn');
+            const settingsMenu = document.getElementById('settingsMenu');
+            
+            settingsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                settingsMenu.classList.toggle('hidden');
+            });
+
+            // Help Button
+            document.getElementById('helpBtn').addEventListener('click', () => {
+                alert('Help & FAQ:\n\n• Type your message to chat\n• Use Shift+Enter for new line\n• Click settings for preferences\n• Your chats are saved automatically');
+            });
+
+            // Activity Button
+            document.getElementById('activityBtn').addEventListener('click', () => {
+                const chatCount = state.chats.length;
+                const totalMessages = state.chats.reduce((sum, chat) => sum + chat.messages.length, 0);
+                alert(`📊 Activity Stats:\n\n• Total Chats: ${chatCount}\n• Total Messages: ${totalMessages}\n• Dark Mode: ${state.darkMode ? 'ON' : 'OFF'}`);
+            });
+
+            // Theme Toggle
+            document.getElementById('themeToggle').addEventListener('change', (e) => {
+                state.darkMode = e.target.checked;
+                saveToLocalStorage();
+                alert(e.target.checked ? '🌙 Dark mode enabled' : '☀️ Light mode enabled');
+            });
+
+            // Notifications Toggle
+            document.getElementById('notificationsToggle').addEventListener('change', (e) => {
+                state.notificationsEnabled = e.target.checked;
+                saveToLocalStorage();
+                if (e.target.checked) {
+                    alert('🔔 Notifications Enabled');
+                }
+            });
+
+            // Sign Out
+            document.getElementById('signOutBtn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to sign out? All data will be cleared.')) {
+                    localStorage.clear();
+                    location.reload();
+                }
+            });
+
+            // Close settings menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!settingsBtn.contains(e.target) && !settingsMenu.contains(e.target)) {
+                    settingsMenu.classList.add('hidden');
+                }
+            });
+
+            // Upload Button with file input
+            document.getElementById('uploadBtn').addEventListener('click', () => {
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.accept = 'image/*';
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        const fileName = e.target.files[0].name;
+                        document.getElementById('messageInput').value += `\n📎 Image: ${fileName}`;
+                        alert(`📸 Image attached: ${fileName}`);
+                    }
+                });
+                fileInput.click();
+            });
+
+            // Mic Button
+            document.getElementById('micBtn').addEventListener('click', () => {
+                const btn = document.getElementById('micBtn');
+                if (btn.classList.contains('recording')) {
+                    btn.classList.remove('recording');
+                    btn.style.color = '';
+                    alert('🎤 Voice recording ended. (Demo mode - not actually recording)');
+                } else {
+                    btn.classList.add('recording');
+                    btn.style.color = '#ef4444';
+                    alert('🎙️ Voice recording started... (Demo mode - try the text input instead)');
+                }
+            });
+        }
+
+        // Start
+        init();
+    </script>
+</body>
+</html>
