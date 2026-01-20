@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4a4a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5a5a5a;
+        }
+
+        body {
+            background-color: #131314;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 30;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar {
+            background-color: #1a1a1b;
+            border-right: 1px solid #2a2a2a;
+        }
+
+        .chat-message.user {
+            background-color: #2a2a2a;
+        }
+
+        .chat-message.ai {
+            background-color: transparent;
+        }
+
+        .suggestion-card {
+            background-color: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-card:hover {
+            border-color: #4a4a4a;
+            background-color: #363637;
+        }
+
+        .model-selector {
+            background-color: #2a2a2a;
+            border: 1px solid #3a3a3a;
+        }
+
+        .input-area {
+            background-color: #2a2a2a;
+            border: 1px solid #3a3a3a;
+        }
+
+        .input-area input {
+            background-color: transparent;
+            color: #ffffff;
+        }
+
+        .input-area input::placeholder {
+            color: #8a8a8a;
+        }
+
+        .icon-btn {
+            color: #8a8a8a;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            color: #ffffff;
+        }
+
+        .recent-chat-item {
+            color: #a0a0a0;
+            transition: all 0.2s ease;
+        }
+
+        .recent-chat-item:hover {
+            background-color: #3a3a3b;
+            color: #ffffff;
+        }
+
+        .settings-modal {
+            background-color: #2a2a2a;
+            border: 1px solid #3a3a3a;
+        }
+
+        .settings-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: none;
+        }
+
+        .settings-modal-overlay.active {
+            display: block;
+        }
+
+        .greeting-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-[#131314] text-white font-sans">
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed left-0 top-0 h-screen w-64 flex flex-col transform transition-transform duration-300 z-40 lg:translate-x-0 -translate-x-full">
+        <!-- Sidebar Header -->
+        <div class="p-4 border-b border-[#3a3a3a] flex items-center justify-between">
+            <span class="text-xl font-semibold">Gemini</span>
+            <button id="closeSidebarBtn" class="lg:hidden icon-btn p-2">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- New Chat Button -->
+        <div class="p-4">
+            <button id="newChatBtn" class="w-full bg-[#3a3a3b] hover:bg-[#4a4a4b] text-white rounded-lg py-2 px-4 flex items-center justify-center gap-2 transition-colors">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                New Chat
+            </button>
+        </div>
+
+        <!-- Recent Chats -->
+        <div class="flex-1 overflow-y-auto px-4 py-2">
+            <div class="text-xs text-[#8a8a8a] uppercase font-semibold mb-3 px-2">Recent</div>
+            <div class="space-y-2">
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">What is quantum computing?</button>
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">How to learn Python</button>
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">Best practices for web design</button>
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">Understanding AI ethics</button>
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">Cloud computing basics</button>
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">Mobile app development tips</button>
+                <button class="recent-chat-item w-full text-left px-3 py-2 rounded-lg text-sm truncate">Data science introduction</button>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-[#3a3a3a] flex items-center justify-around">
+            <button id="helpBtn" class="icon-btn p-2 rounded-lg hover:bg-[#3a3a3b]" title="Help">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <text x="12" y="16" text-anchor="middle" font-size="14" fill="currentColor" font-weight="bold">?</text>
+                </svg>
+            </button>
+            <button id="activityBtn" class="icon-btn p-2 rounded-lg hover:bg-[#3a3a3b]" title="Activity">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M3 12h18M3 18h18M3 6h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button id="settingsBtn" class="icon-btn p-2 rounded-lg hover:bg-[#3a3a3b]" title="Settings">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                    <circle cx="12" cy="4" r="2" fill="currentColor"/>
+                    <circle cx="12" cy="20" r="2" fill="currentColor"/>
+                    <circle cx="4" cy="12" r="2" fill="currentColor"/>
+                    <circle cx="20" cy="12" r="2" fill="currentColor"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModalOverlay" class="settings-modal-overlay">
+        <div id="settingsModal" class="settings-modal fixed bottom-32 left-4 w-64 rounded-lg shadow-2xl p-4 z-50">
+            <div class="space-y-3">
+                <div class="text-sm font-semibold text-white mb-2">Settings</div>
+                <button class="w-full text-left px-3 py-2 hover:bg-[#3a3a3b] rounded text-sm text-[#a0a0a0] transition-colors">
+                    Theme
+                </button>
+                <button class="w-full text-left px-3 py-2 hover:bg-[#3a3a3b] rounded text-sm text-[#a0a0a0] transition-colors">
+                    Notifications
+                </button>
+                <button class="w-full text-left px-3 py-2 hover:bg-[#3a3a3b] rounded text-sm text-[#a0a0a0] transition-colors">
+                    Privacy
+                </button>
+                <button class="w-full text-left px-3 py-2 hover:bg-[#3a3a3b] rounded text-sm text-[#a0a0a0] transition-colors">
+                    Account
+                </button>
+                <hr class="border-[#3a3a3a]">
+                <button class="w-full text-left px-3 py-2 hover:bg-[#3a3a3b] rounded text-sm text-red-400 transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 h-screen flex flex-col bg-[#131314]">
+        <!-- Top Bar -->
+        <div class="border-b border-[#2a2a2a] px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <button id="menuToggleBtn" class="lg:hidden icon-btn p-2">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="model-selector rounded-full px-4 py-2 cursor-pointer flex items-center gap-2 text-sm">
+                <span>Gemini Advanced</span>
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div id="chatArea" class="flex-1 overflow-y-auto px-6 py-8">
+            <!-- Empty State with Greeting -->
+            <div id="emptyState" class="flex flex-col items-center justify-center h-full">
+                <div class="text-center mb-12">
+                    <h1 class="greeting-text text-5xl font-bold mb-2">Hello, User</h1>
+                    <p class="text-[#8a8a8a] text-lg">How can I help you today?</p>
+                </div>
+
+                <!-- Suggestion Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl">
+                    <button class="suggestion-card rounded-lg p-4 text-left hover:shadow-lg">
+                        <div class="font-semibold mb-2">Create a recipe</div>
+                        <div class="text-sm text-[#8a8a8a]">for a delicious meal</div>
+                    </button>
+                    <button class="suggestion-card rounded-lg p-4 text-left hover:shadow-lg">
+                        <div class="font-semibold mb-2">Brainstorm ideas</div>
+                        <div class="text-sm text-[#8a8a8a]">for a new project</div>
+                    </button>
+                    <button class="suggestion-card rounded-lg p-4 text-left hover:shadow-lg">
+                        <div class="font-semibold mb-2">Help me write</div>
+                        <div class="text-sm text-[#8a8a8a]">a professional email</div>
+                    </button>
+                    <button class="suggestion-card rounded-lg p-4 text-left hover:shadow-lg">
+                        <div class="font-semibold mb-2">Explain a concept</div>
+                        <div class="text-sm text-[#8a8a8a]">in simple terms</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Container -->
+            <div id="messagesContainer" class="space-y-4" style="display: none;"></div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-6">
+            <div class="input-area rounded-3xl px-5 py-3 flex items-center gap-3 max-w-4xl mx-auto">
+                <button class="icon-btn p-2 flex-shrink-0">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </svg>
+                </button>
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    class="flex-1 outline-none text-white bg-transparent" 
+                    placeholder="Message Gemini"
+                    rows="1"
+                >
+                <button id="sendBtn" class="icon-btn p-2 flex-shrink-0">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.16346272 C3.34915502,0.9 2.40734225,1.00636533 1.77946707,1.4776575 C0.994623095,2.10604706 0.837654326,3.0486314 1.15159189,3.99701575 L3.03521743,10.4380088 C3.03521743,10.5950822 3.19218622,10.7521796 3.50612381,10.7521796 L16.6915026,11.5376665 C16.6915026,11.5376665 17.1624089,11.5376665 17.1624089,12.0089586 C17.1624089,12.4744748 16.6915026,12.4744748 16.6915026,12.4744748 Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
