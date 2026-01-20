@@ -1,33 +1,49 @@
 // =============================================================================
 // API KEY & CONFIG INJECTION FROM BACKEND
 // =============================================================================
-// SECURITY RULES:
-// ✅ SAFE to store in frontend: PUBLISH_KEY (public key)
-// ❌ NEVER store in frontend: API_KEY, SECRET_KEY, SUBSCRIBE_KEY (private/secret)
-//
-// The backend has a /config endpoint that only returns PUBLIC keys.
-// Use fetch('http://localhost:5000/config') to get them.
-// =============================================================================
 
-let PUBLISH_KEY = ''; // Will be fetched from backend
-let API_KEY = ''; // NEVER exposed to frontend - always call backend /chat endpoint
-let BACKEND_URL = 'http://localhost:5001'; // Backend server URL (port 5001)
+let PUBLISH_KEY = '';
+let API_KEY = '';
+let BACKEND_URL = 'http://localhost:5001';
+let SELECTED_MODEL = 'openai';  // Default model
+let AVAILABLE_MODELS = [];
 
-// Fetch public configuration from backend
+// Fetch configuration from backend
 async function loadConfig() {
     try {
         const response = await fetch(`${BACKEND_URL}/config`);
         if (response.ok) {
             const config = await response.json();
             PUBLISH_KEY = config.publish_key || '';
-            console.log('✅ Public keys loaded from backend');
+            AVAILABLE_MODELS = config.available_models || ['openai', 'gemini'];
+            SELECTED_MODEL = config.default_model || 'openai';
+            console.log('✅ Config loaded:', { models: AVAILABLE_MODELS, default: SELECTED_MODEL });
+            updateModelSelector();
         }
     } catch (error) {
-        console.log('ℹ️  No config endpoint available - make sure backend is running on port 5000');
+        console.log('ℹ️  Backend config not available, using defaults');
+        AVAILABLE_MODELS = ['openai', 'gemini'];
+        updateModelSelector();
     }
 }
 
-// Load config when page loads
+// Update model selector in UI
+function updateModelSelector() {
+    const modelSelect = document.getElementById('modelSelect');
+    if (!modelSelect) {
+        console.log('Model selector not in DOM yet');
+        return;
+    }
+    modelSelect.innerHTML = '';
+    AVAILABLE_MODELS.forEach(model => {
+        const option = document.createElement('option');
+        option.value = model;
+        option.textContent = model === 'openai' ? '🤖 OpenAI GPT-4' : '✨ Google Gemini';
+        if (model === SELECTED_MODEL) option.selected = true;
+        modelSelect.appendChild(option);
+    });
+}
+
 loadConfig();
 
 // =============================================================================
@@ -54,7 +70,7 @@ const settingsModal = document.getElementById('settingsModal');
 // =============================================================================
 let messages = [];
 let isLoading = false;
-let currentSessionId = "session_" + Date.now();  // Generate unique session ID
+let currentSessionId = "session_" + Date.now();
 
 // =============================================================================
 // SIDEBAR FUNCTIONALITY
@@ -112,6 +128,10 @@ async function sendMessage() {
     const text = messageInput.value.trim();
     if (!text || isLoading) return;
 
+    // Get selected model
+    const modelSelect = document.getElementById('modelSelect');
+    const selectedModel = modelSelect ? modelSelect.value : SELECTED_MODEL;
+
     // Hide empty state and show chat
     emptyState.style.display = 'none';
     messagesContainer.style.display = 'block';
@@ -129,7 +149,7 @@ async function sendMessage() {
     const loadingId = showLoadingMessage();
 
     try {
-        // Call backend API with proper URL
+        // Call backend API with model parameter
         const response = await fetch(`${BACKEND_URL}/chat`, {
             method: 'POST',
             headers: {
@@ -137,9 +157,8 @@ async function sendMessage() {
             },
             body: JSON.stringify({
                 message: text,
-                sessionId: currentSessionId,  // Use current session ID
-                // Example of how to pass API key or auth token from backend
-                // auth: { token: 'backend-provided-token' }
+                sessionId: currentSessionId,
+                model: selectedModel  // Send selected AI model
             }),
         });
 
@@ -150,11 +169,12 @@ async function sendMessage() {
 
         const data = await response.json();
         const aiReply = data.reply || 'Sorry, I could not process your request.';
+        const modelUsed = data.model_used || selectedModel;
 
         // Remove loading message and add AI response
         removeLoadingMessage(loadingId);
         messages.push({ role: 'assistant', content: aiReply });
-        renderMessage('assistant', aiReply);
+        renderMessage('assistant', aiReply, modelUsed);
 
     } catch (error) {
         console.error('Error sending message:', error);

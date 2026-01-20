@@ -1,0 +1,166 @@
+2026-01-20 18:33:51,376 - INFO - ======================================================================
+2026-01-20 18:33:51,376 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:33:51,376 - INFO - ======================================================================
+2026-01-20 18:33:51,376 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:33:51,376 - INFO -    Gemini Key:     ✗ Missing
+2026-01-20 18:33:51,376 - INFO -    Default Model:  openai
+2026-01-20 18:33:51,376 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:33:51,376 - INFO - ======================================================================
+2026-01-20 18:33:51,378 - INFO - ✓ SQLite database initialized
+2026-01-20 18:33:51,404 - WARNING -  * Debugger is active!
+2026-01-20 18:33:51,414 - INFO -  * Debugger PIN: 123-317-244
+2026-01-20 18:34:11,611 - INFO -  * Detected change in '/Users/shubhamzende/Desktop/smart-chat/server.py', reloading
+2026-01-20 18:34:11,792 - INFO - ======================================================================
+2026-01-20 18:34:11,792 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:34:11,792 - INFO - ======================================================================
+2026-01-20 18:34:11,792 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:34:11,792 - INFO -    Gemini Key:     ✗ Missing
+2026-01-20 18:34:11,792 - INFO -    Default Model:  openai
+2026-01-20 18:34:11,792 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:34:11,792 - INFO - ======================================================================
+2026-01-20 18:34:11,793 - INFO - ✓ SQLite database initialized
+2026-01-20 18:34:11,811 - WARNING -  * Debugger is active!
+2026-01-20 18:34:11,820 - INFO -  * Debugger PIN: 123-317-244
+2026-01-20 18:36:04,898 - INFO -  * Detected change in '/Users/shubhamzende/Desktop/smart-chat/server.py', reloading
+2026-01-20 18:36:05,069 - INFO - ======================================================================
+2026-01-20 18:36:05,069 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:36:05,069 - INFO - ======================================================================
+2026-01-20 18:36:05,069 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:36:05,069 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:36:05,069 - INFO -    Default Model:  openai
+2026-01-20 18:36:05,069 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:36:05,069 - INFO - ======================================================================
+2026-01-20 18:36:05,069 - INFO - ✓ SQLite database initialized
+2026-01-20 18:36:05,089 - WARNING -  * Debugger is active!
+2026-01-20 18:36:05,098 - INFO -  * Debugger PIN: 123-317-244
+2026-01-20 18:47:09,256 - INFO - ======================================================================
+2026-01-20 18:47:09,257 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:47:09,257 - INFO - ======================================================================
+2026-01-20 18:47:09,257 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:47:09,257 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:47:09,257 - INFO -    Default Model:  openai
+2026-01-20 18:47:09,257 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:47:09,257 - INFO - ======================================================================
+2026-01-20 18:47:09,258 - INFO - ✓ SQLite database initialized
+2026-01-20 18:49:08,817 - INFO - ======================================================================
+2026-01-20 18:49:08,818 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:49:08,818 - INFO - ======================================================================
+2026-01-20 18:49:08,818 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:49:08,818 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:49:08,818 - INFO -    Default Model:  openai
+2026-01-20 18:49:08,818 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:49:08,818 - INFO - ======================================================================
+2026-01-20 18:49:08,818 - INFO - ✓ SQLite database initialized
+2026-01-20 18:49:13,419 - INFO - ======================================================================
+2026-01-20 18:49:13,419 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:49:13,420 - INFO - ======================================================================
+2026-01-20 18:49:13,420 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:49:13,420 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:49:13,420 - INFO -    Default Model:  openai
+2026-01-20 18:49:13,420 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:49:13,420 - INFO - ======================================================================
+2026-01-20 18:49:13,420 - INFO - ✓ SQLite database initialized
+2026-01-20 18:50:51,484 - INFO - ======================================================================
+2026-01-20 18:50:51,485 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:50:51,485 - INFO - ======================================================================
+2026-01-20 18:50:51,485 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:50:51,485 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:50:51,485 - INFO -    Default Model:  openai
+2026-01-20 18:50:51,485 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:50:51,485 - INFO - ======================================================================
+2026-01-20 18:50:51,485 - INFO - ✓ SQLite database initialized
+2026-01-20 18:50:51,514 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.106:5001
+2026-01-20 18:50:51,514 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-20 18:50:51,514 - INFO -  * Restarting with stat
+2026-01-20 18:50:51,605 - INFO - ======================================================================
+2026-01-20 18:50:51,605 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:50:51,605 - INFO - ======================================================================
+2026-01-20 18:50:51,605 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:50:51,605 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:50:51,605 - INFO -    Default Model:  openai
+2026-01-20 18:50:51,605 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:50:51,605 - INFO - ======================================================================
+2026-01-20 18:50:51,605 - INFO - ✓ SQLite database initialized
+2026-01-20 18:50:51,622 - WARNING -  * Debugger is active!
+2026-01-20 18:50:51,634 - INFO -  * Debugger PIN: 123-317-244
+2026-01-20 18:57:10,262 - INFO - ======================================================================
+2026-01-20 18:57:10,262 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:57:10,262 - INFO - ======================================================================
+2026-01-20 18:57:10,262 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:57:10,262 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:57:10,262 - INFO -    Default Model:  openai
+2026-01-20 18:57:10,262 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:57:10,262 - INFO - ======================================================================
+2026-01-20 18:57:10,263 - INFO - ✓ SQLite database initialized
+2026-01-20 18:57:19,316 - INFO - ======================================================================
+2026-01-20 18:57:19,316 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:57:19,316 - INFO - ======================================================================
+2026-01-20 18:57:19,316 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:57:19,316 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:57:19,316 - INFO -    Default Model:  openai
+2026-01-20 18:57:19,317 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:57:19,317 - INFO - ======================================================================
+2026-01-20 18:57:19,317 - INFO - ✓ SQLite database initialized
+2026-01-20 18:57:19,351 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.106:5001
+2026-01-20 18:57:19,352 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-20 18:57:19,352 - INFO -  * Restarting with stat
+2026-01-20 18:57:19,444 - INFO - ======================================================================
+2026-01-20 18:57:19,444 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:57:19,444 - INFO - ======================================================================
+2026-01-20 18:57:19,444 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:57:19,444 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:57:19,444 - INFO -    Default Model:  openai
+2026-01-20 18:57:19,444 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:57:19,444 - INFO - ======================================================================
+2026-01-20 18:57:19,444 - INFO - ✓ SQLite database initialized
+2026-01-20 18:57:19,460 - WARNING -  * Debugger is active!
+2026-01-20 18:57:19,470 - INFO -  * Debugger PIN: 123-317-244
+2026-01-20 18:57:25,063 - INFO - 127.0.0.1 - - [20/Jan/2026 18:57:25] "GET /health HTTP/1.1" 200 -
+2026-01-20 18:58:27,138 - INFO - ======================================================================
+2026-01-20 18:58:27,138 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:58:27,138 - INFO - ======================================================================
+2026-01-20 18:58:27,138 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:58:27,138 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:58:27,138 - INFO -    Default Model:  openai
+2026-01-20 18:58:27,138 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:58:27,138 - INFO - ======================================================================
+2026-01-20 18:58:27,138 - INFO - ✓ SQLite database initialized
+2026-01-20 18:58:46,189 - INFO - ======================================================================
+2026-01-20 18:58:46,189 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:58:46,189 - INFO - ======================================================================
+2026-01-20 18:58:46,189 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:58:46,189 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:58:46,189 - INFO -    Default Model:  openai
+2026-01-20 18:58:46,189 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:58:46,189 - INFO - ======================================================================
+2026-01-20 18:58:46,189 - INFO - ✓ SQLite database initialized
+2026-01-20 18:58:46,213 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.0.106:5001
+2026-01-20 18:58:46,213 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-20 18:58:46,214 - INFO -  * Restarting with stat
+2026-01-20 18:58:46,310 - INFO - ======================================================================
+2026-01-20 18:58:46,310 - INFO - ✅ ENHANCED SERVER STARTING
+2026-01-20 18:58:46,310 - INFO - ======================================================================
+2026-01-20 18:58:46,310 - INFO -    OpenAI Key:     ✓ Loaded
+2026-01-20 18:58:46,310 - INFO -    Gemini Key:     ✓ Loaded
+2026-01-20 18:58:46,310 - INFO -    Default Model:  openai
+2026-01-20 18:58:46,310 - INFO -    Database:       chat_history.db (SQLite)
+2026-01-20 18:58:46,310 - INFO - ======================================================================
+2026-01-20 18:58:46,310 - INFO - ✓ SQLite database initialized
+2026-01-20 18:58:46,327 - WARNING -  * Debugger is active!
+2026-01-20 18:58:46,336 - INFO -  * Debugger PIN: 123-317-244
+2026-01-20 18:59:25,333 - INFO - 127.0.0.1 - - [20/Jan/2026 18:59:25] "GET /config HTTP/1.1" 200 -
+2026-01-20 18:59:29,429 - INFO - 127.0.0.1 - - [20/Jan/2026 18:59:29] "[35m[1mOPTIONS /chat HTTP/1.1[0m" 204 -
+2026-01-20 18:59:29,438 - INFO - Using model: openai
+2026-01-20 18:59:31,514 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-20 18:59:31,528 - INFO - ✓ OpenAI response successful
+2026-01-20 18:59:31,531 - INFO - ✓ Chat complete - Session: session_1768915765329, Model: openai
+2026-01-20 18:59:31,531 - INFO - 127.0.0.1 - - [20/Jan/2026 18:59:31] "POST /chat HTTP/1.1" 200 -
